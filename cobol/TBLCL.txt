@@ -1,0 +1,87 @@
+       01  CLA-CODE-LIST-AREA.
+
+         02  CLW-CODE-LIST-WORK.
+           03  CLW-LIST-OPTION             PIC X(01)  VALUE '0'.
+             88  CLW-LIST-TABLES-ON            VALUE '1'.
+           03  CLW-LOAD-STATUS             PIC X(01)  VALUE '0'.
+             88  CLW-LOAD-STATUS-IS-GOOD       VALUE '0'.
+             88  CLW-LOAD-STATUS-IS-BAD        VALUE '1'.
+
+           03  CLW-ENTRY-COUNT             PIC 9(04)  VALUE ZERO.
+           03  CLW-SECTION-COUNT           PIC 9(04)  VALUE ZERO.
+           03  CLW-ENTRY-MAX               PIC 9(04)  VALUE 999.
+           03  CLW-SECTION-MAX             PIC 9(04)  VALUE 99.
+
+           03  CLW-PREV-CODE               PIC X(05).
+
+         02  CLR-CODE-LIST-REC.
+           03  CLR-CODE-FMT                PIC X(02).
+             88  CLR-CODE-FMT-IS-AN            VALUE 'AN'.
+             88  CLR-CODE-FMT-IS-9N            VALUE '9N'.
+             88  CLR-CODE-FMT-IS-NX            VALUE 'NA' THRU 'NZ'.
+           03                              PIC X(01).
+           03  CLR-RANGE.
+             04  CLR-FROM-CODE.
+               05  CLR-FROM-CODE-CHAR1     PIC X(01).
+               05  CLR-FROM-CODE-NUM-2-5   PIC 9(04).
+             04  REDEFINES CLR-FROM-CODE.
+               05  CLR-FROM-CODE-NUM-1-5   PIC 9(05).
+             04  REDEFINES CLR-FROM-CODE.
+               05  CLR-FROM-CODE-NUM-1-4   PIC 9(04).
+               05  CLR-FROM-CODE-CHAR5     PIC X(01).
+             04                            PIC X(01).
+             04  CLR-THRU-CODE.
+               05  CLR-THRU-CODE-CHAR1     PIC X(01).
+               05  CLR-THRU-CODE-NUM-2-5   PIC 9(04).
+             04  REDEFINES CLR-THRU-CODE.
+               05  CLR-THRU-CODE-NUM-1-5   PIC 9(05).
+             04  REDEFINES CLR-THRU-CODE.
+               05  CLR-THRU-CODE-NUM-1-4   PIC 9(04).
+               05  CLR-THRU-CODE-CHAR5     PIC X(01).
+
+         02  CLT-CODE-LIST-TABLE.
+           03  CLT-ENTRY                   OCCURS 1000
+                                           INDEXED CLX.
+             88  CLT-END-OF-TABLE              VALUE HIGH-VALUES.
+
+             04  CLT-CODE-FMT              PIC X(02).
+               88  CLT-CODE-FMT-IS-AN          VALUE 'AN'.
+               88  CLT-CODE-FMT-IS-9N          VALUE '9N'.
+               88  CLT-CODE-FMT-IS-NX          VALUE 'NA' THRU 'NZ'.
+             04                            PIC X(01)
+             04  CLT-FROM-CODE.
+               05  CLT-FROM-CODE-CHAR1     PIC X(01).
+               05  CLT-FROM-CODE-NUM-2-5   PIC 9(04).
+             04  REDEFINES CLT-FROM-CODE.
+               05  CLT-FROM-CODE-NUM-1-5   PIC 9(05).
+             04  REDEFINES CLT-FROM-CODE.
+               05  CLT-FROM-CODE-NUM-1-4   PIC 9(04).
+               05  CLT-FROM-CODE-CHAR5     PIC X(01).
+             04  CLT-DASH                  PIC X(01).
+             04  CLT-THRU-CODE.
+               05  CLT-THRU-CODE-CHAR1     PIC X(01).
+               05  CLT-THRU-CODE-NUM-2-5   PIC 9(04).
+             04  REDEFINES CLT-THRU-CODE.
+               05  CLT-THRU-CODE-NUM-1-5   PIC 9(05).
+             04  REDEFINES CLT-THRU-CODE.
+               05  CLT-THRU-CODE-NUM-1-4   PIC 9(04).
+               05  CLT-THRU-CODE-CHAR5     PIC X(01).
+
+           MRFT959: FOLLOWING FIELDS FOR T0959 UPDATES
+             04  CLT-RUNTIME-VARIABLES.
+               05  CLT-RELATE-CD           PIC X(05).
+               05  CLT-FORMAT-CD           PIC X(02).
+               05  CLT-F7-SERV-TYPE        PIC X(01).
+
+         02  CLS-CODE-LIST-SECTIONS.
+           03  CLS-SECTION                 OCCURS 100
+                                           INDEXED CLSX.
+             88  CLS-END-OF-TABLE              VALUE HIGH-VALUES.
+
+             04  CLS-CODE-FMT              PIC X(02).
+               88  CLS-CODE-FMT-IS-AN          VALUE 'AN'.
+               88  CLS-CODE-FMT-IS-9N          VALUE '9N'.
+               88  CLS-CODE-FMT-IS-NX          VALUE 'NA' THRU 'NZ'.
+             04  CLS-FROM-CODE             PIC X(05).
+             04  CLS-THRU-CODE             PIC X(05).
+             04  CLS-TABLE-INDEX           USAGE INDEX.

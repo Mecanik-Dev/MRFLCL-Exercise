@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# C++
+*.o
+*.obj
+*.exe
+
+# Go
+*.exe
+
+# Rust
+target/
+
+# Java
+*.class
+
+# C#
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
